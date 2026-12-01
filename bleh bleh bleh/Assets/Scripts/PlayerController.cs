@@ -45,11 +45,11 @@ public class PlayerController : MonoBehaviour
     {
         if (pickupItem != null)
         {
-            PointsItemsManager.AddItem(pickupItem.PickupItem);
+            object value = PointsItemsManager.AddItem(pickupItem.PickupItem);
             pickupItem.PickingUp();
             pickupItem = null; // turn that thing offfff
         }
-    }
+    } 
 
     private void OnTriggerEnter(Collider other)
     {
