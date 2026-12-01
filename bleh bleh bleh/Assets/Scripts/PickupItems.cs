@@ -8,12 +8,6 @@ public class PickupItems : MonoBehaviour
     public string PickupItem => pickupItem;
     public static PointsItemsManager AddItem;
 
-    void Awake()
-    {
-
-        DontDestroyOnLoad(transform.gameObject);
-    }
-
     public void PickingUp()
     {
         Debug.Log("found PickupItems on: " + pickupItem);

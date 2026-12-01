@@ -5,19 +5,26 @@ using UnityEngine.UI;
 
 public class DialogueManager : MonoBehaviour
 {
+    public GameObject dialogueBox; // in inspector; drag the UI here
+    public bool dialogueOpen = false;
     public Text nameText;
-    public Text dialogueText;
-    //first in first out queue
+    public Text dialogueText; //first in first out queue
     private Queue<string> sentences;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         sentences = new Queue< string > ();
+        if (dialogueBox != null)
+        {
+            dialogueBox.SetActive(false); // keeps dialogue box hidden at the start
+        }
     }
 
     public void StartDialogue(Dialogue dialogue)
     {
-
+        dialogueOpen = true;
+        dialogueBox.SetActive(true); // opens the dialogue box when dialogue begins
         nameText.text = dialogue.name;
 
         sentences.Clear();

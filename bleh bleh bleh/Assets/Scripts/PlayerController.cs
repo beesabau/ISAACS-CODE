@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections.Generic; // why isn't this included by default anymore :(
 
 public class PlayerController : MonoBehaviour
 {
@@ -9,8 +8,6 @@ public class PlayerController : MonoBehaviour
     [SerializeField] SpriteRenderer spriteRenderer;
     [SerializeField] private Sprite placeholder_Front;
     [SerializeField] private Sprite placeholder_Back;
-
-    [SerializeField] private List<string> inventory = new List<string>(); // list for items in inventory; string for characters as opposed to int for numbers. please don't mix them up
     private PickupItems pickupItem;
 
     private Vector3 startPosition; // start position
@@ -57,6 +54,7 @@ public class PlayerController : MonoBehaviour
         if (other.TryGetComponent(out PickupItems Inventory)) // checks if item has PickupItems script; puts it into collectibleItem temporarily
         {
             pickupItem = Inventory;
+            Debug.Log(pickupItem);
         }
     }
 
