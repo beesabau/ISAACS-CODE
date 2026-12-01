@@ -49,6 +49,7 @@ public class PlayerInputReader : MonoBehaviour
     {
         if (pauseMenu != null && pauseMenu.GameIsPaused) return; // pauses game when game is paused; i don't think this is necessary but literally who cares anymore
         playerController.PickUpItem();
+        Debug.Log("interaction (e) pressed");
     }
 
     void OnTalk(InputAction.CallbackContext context) // Action Assets documentation

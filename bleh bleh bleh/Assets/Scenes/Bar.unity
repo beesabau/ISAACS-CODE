@@ -2259,8 +2259,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 10.922771, y: 3.9956756, z: 11.618141}
-  m_Center: {x: 0.12732501, y: -0.99783885, z: -4.2325683}
+  m_Size: {x: 10.922771, y: 4.847952, z: 11.618141}
+  m_Center: {x: 0.12732501, y: -1.4239776, z: -4.2325683}
 --- !u!54 &690412230
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2771,7 +2771,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &870949276
 MonoBehaviour:
   m_ObjectHideFlags: 0

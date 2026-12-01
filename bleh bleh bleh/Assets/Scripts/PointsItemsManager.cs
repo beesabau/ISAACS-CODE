@@ -1,7 +1,7 @@
 using NUnit.Framework;
 using UnityEngine;
-using System.Collections.Generic;
-using System; // for List; why isn't this included by default anymore :(
+using System.Collections.Generic; // for List; why isn't this included by default anymore :(
+using System; 
 
 // @kurtdekker -- for script base, on GitHub (this guy has been saving my life)
 
@@ -12,7 +12,7 @@ public class PointsItemsManager : MonoBehaviour
 {
     internal static object AddItem(string pickupItem)
     {
-        throw new NotImplementedException();
+        throw new NotImplementedException(); // i DON'T KNOW WHAT THIS IS!!!!!!!!!
     }
 
     public static class PointsItems
@@ -29,7 +29,7 @@ public class PointsItemsManager : MonoBehaviour
         {
             BadEndingScore += points;
         }
-        internal static void AddItem(string pickupItem)
+        public static void AddItem(string pickupItem)
         {
             Inventory.Add(pickupItem);
         }

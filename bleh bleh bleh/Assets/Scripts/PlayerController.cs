@@ -28,9 +28,10 @@ public class PlayerController : MonoBehaviour
 
     public void Movement(Vector3 direction)
     {
-        Debug.Log("pp" +controller.enabled);
+        // Debug.Log("pp" +controller.enabled); // thanks nouman
         controller = GetComponent<CharacterController>();
         controller.Move(direction * movementSpeed * Time.deltaTime);
+
         if (direction.x < 0) //moving towards camera
         {
             spriteRenderer.sprite = placeholder_Front;
@@ -45,7 +46,7 @@ public class PlayerController : MonoBehaviour
     {
         if (pickupItem != null)
         {
-            object value = PointsItemsManager.AddItem(pickupItem.PickupItem);
+            PointsItemsManager.AddItem(pickupItem.PickupItem);
             pickupItem.PickingUp();
             pickupItem = null; // turn that thing offfff
         }
@@ -53,15 +54,15 @@ public class PlayerController : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.TryGetComponent(out PickupItems collectibleItem)) // checks if item has PickupItems script; puts it into collectibleItem temporarily
+        if (other.TryGetComponent(out PickupItems Inventory)) // checks if item has PickupItems script; puts it into collectibleItem temporarily
         {
-            pickupItem = collectibleItem;
+            pickupItem = Inventory;
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.TryGetComponent(out PickupItems collectibleItem)) // checks if item has PickupItems script and nulls it once player exits collider
+        if (other.TryGetComponent(out PickupItems Inventory)) // checks if item has PickupItems script and nulls it once player exits collider
         {
             pickupItem = null;
         }
