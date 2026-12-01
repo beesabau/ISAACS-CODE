@@ -2329,8 +2329,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 4.269817, y: 1, z: 0.99999845}
+  m_Center: {x: 0.19408031, y: 0, z: 0}
 --- !u!23 &848546425
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2400,7 +2400,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f2edfde7559fdd4086b08610807a3f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChangeScene
-  nextSceneName: Outside
+  nextSceneName: Library
 --- !u!1 &881153786
 GameObject:
   m_ObjectHideFlags: 0
@@ -4374,8 +4374,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1.7162939, y: 1, z: 0.999999}
+  m_Center: {x: -0.3581473, y: 0, z: 0}
 --- !u!23 &2128769206
 MeshRenderer:
   m_ObjectHideFlags: 0
