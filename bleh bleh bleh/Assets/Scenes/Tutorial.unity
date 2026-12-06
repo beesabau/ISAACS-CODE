@@ -867,7 +867,6 @@ MonoBehaviour:
   spriteRenderer: {fileID: 0}
   placeholder_Front: {fileID: 0}
   placeholder_Back: {fileID: 0}
-  inventory: []
 --- !u!136 &1435169015
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1024,7 +1023,6 @@ MonoBehaviour:
   spriteRenderer: {fileID: 1435169016}
   placeholder_Front: {fileID: 21300000, guid: 30253000360cab94fad2d697f0bfb6c0, type: 3}
   placeholder_Back: {fileID: 21300000, guid: bee74a379115ff74ca52f02689a99f32, type: 3}
-  inventory: []
 --- !u!4 &1549169796
 Transform:
   m_ObjectHideFlags: 0
@@ -1052,6 +1050,7 @@ GameObject:
   - component: {fileID: 1575832842}
   - component: {fileID: 1575832841}
   - component: {fileID: 1575832840}
+  - component: {fileID: 1575832843}
   m_Layer: 0
   m_Name: CameraTarget
   m_TagString: Untagged
@@ -1169,6 +1168,14 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 17.495, y: 44.83, z: 0}
+--- !u!81 &1575832843
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1575832839}
+  m_Enabled: 1
 --- !u!1 &2102366132
 GameObject:
   m_ObjectHideFlags: 0
