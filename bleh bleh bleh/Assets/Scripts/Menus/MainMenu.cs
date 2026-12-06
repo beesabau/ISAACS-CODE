@@ -35,4 +35,9 @@ public class MainMenu : MonoBehaviour
         Application.Quit();
         Debug.Log("Quit");
     }
+
+    public void LoadTutorial() // to load the tutorial scene
+    {
+        SceneManager.LoadScene("Tutorial");
+    }
 }
