@@ -52,7 +52,7 @@ public class DialogueManager : MonoBehaviour
     public void EndDialogue()
     {
         dialogueOpen = false;
-        Debug.Log("End of convo");
+        //Debug.Log("End of convo");
         dialogueBox.SetActive(false); //...closes dialogue when its done...?
     }
 }
