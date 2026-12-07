@@ -49,8 +49,10 @@ public class DialogueManager : MonoBehaviour
         string sentence = sentences.Dequeue();
         dialogueText.text = sentence;
     }
-    void EndDialogue()
+    public void EndDialogue()
     {
+        dialogueOpen = false;
         Debug.Log("End of convo");
+        dialogueBox.SetActive(false); //...closes dialogue when its done...?
     }
 }

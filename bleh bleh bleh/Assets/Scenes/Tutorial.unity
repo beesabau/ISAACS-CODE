@@ -681,6 +681,7 @@ GameObject:
   - component: {fileID: 747836303}
   - component: {fileID: 747836302}
   - component: {fileID: 747836301}
+  - component: {fileID: 747836304}
   m_Layer: 5
   m_Name: ContinueButton
   m_TagString: Untagged
@@ -764,6 +765,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1450154321}
+        m_TargetAssemblyTypeName: DialogueManager, Assembly-CSharp
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &747836302
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -802,6 +815,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 747836299}
   m_CullTransparentMesh: 1
+--- !u!114 &747836304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 747836299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4d7cf702cad4d54fa0123de2fcf4e85, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueTrigger
+  dialogue:
+    name: test
+    sentences:
+    - aaaaaaaaaaaaaa
 --- !u!1 &766838910
 GameObject:
   m_ObjectHideFlags: 0
@@ -1916,9 +1945,9 @@ MonoBehaviour:
   dialogue:
     name: Tutorial
     sentences:
-    - Use WASD or JOYSTICK to move!
-    - Press _ or _ to interact!
-    - Talk to Prince for more information!
+    - Wow! You look rough!
+    - test
+    - aaaaaaa
 --- !u!114 &1794459264
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1967,6 +1996,18 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: DialogueTrigger, Assembly-CSharp
         m_MethodName: TriggerDialogue
         m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1794459261}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
