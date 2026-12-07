@@ -3644,10 +3644,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec55996bd2621984ba772e708beb1dd7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
-  dialogueBox: {fileID: 0}
+  dialogueBox: {fileID: 224563664}
   dialogueOpen: 0
-  nameText: {fileID: 0}
-  dialogueText: {fileID: 0}
+  nameText: {fileID: 1749556488}
+  dialogueText: {fileID: 626660006}
 --- !u!4 &1121383594
 Transform:
   m_ObjectHideFlags: 0
@@ -6185,7 +6185,7 @@ GameObject:
   - component: {fileID: 2121769307}
   - component: {fileID: 2121769306}
   m_Layer: 0
-  m_Name: Sprite (1)
+  m_Name: Tristan placeholder
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
