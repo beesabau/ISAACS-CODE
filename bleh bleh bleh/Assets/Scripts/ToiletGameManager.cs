@@ -16,7 +16,7 @@ public class ToiletGameManager : MonoBehaviour
     private bool isPlayingToilet = false; // private so only ToiletGameManager can set to true/false in start/end
 
 
-    void Start()
+    void Awake()
     {
         toiletCamera.enabled = false;
         handController.gameObject.SetActive(false); // ^ minigame doesn't start until it's triggered
@@ -27,7 +27,7 @@ public class ToiletGameManager : MonoBehaviour
         if (isPlayingToilet) return;
         isPlayingToilet = true;
         mainCamera.enabled = false; // turns off 3rd p. cam
-        toiletCamera.enabled = true; // turns on 1st p.  cam
+        toiletCamera.enabled = true; // turns on 1st p. cam
 
         handController.gameObject.SetActive(true);
 

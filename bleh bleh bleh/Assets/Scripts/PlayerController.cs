@@ -49,11 +49,11 @@ public class PlayerController : MonoBehaviour
             pickupItem = null; // turn that thing offfff
         }
 
-        else if (nearbyToilet != null) // if interacting with toilet, call method from ToiletGameManager
+        /* else if (nearbyToilet != null) // if interacting with toilet, call method from ToiletGameManager
         {
             nearbyToilet.StartMiniGame(); // calls in ToiletGameManager
             // Debug.Log("toilet");
-        }
+        } */
     } 
 
     private void OnTriggerEnter(Collider other)
@@ -64,10 +64,11 @@ public class PlayerController : MonoBehaviour
             Debug.Log(pickupItem);
         }
 
-        else if (other.TryGetComponent(out ToiletGameManager toilet))
+        else if (other.TryGetComponent(out ToiletGameManager nearToilet))
         {
-            nearbyToilet = toilet;
+            nearbyToilet = nearToilet;
             Debug.Log("toilet");
+            nearbyToilet.StartMiniGame();
         }
     }
 
@@ -78,9 +79,9 @@ public class PlayerController : MonoBehaviour
             pickupItem = null;
         }
 
-        else if (other.TryGetComponent(out ToiletGameManager toilet))
+        /* else if (other.TryGetComponent(out ToiletGameManager nearToilet))
         {
             nearbyToilet = null; // prevents accidentally re-triggering the toilet game after leaving the collider area
-        }
+        }*/
     }
 }
