@@ -47,6 +47,7 @@ public class ToiletController : MonoBehaviour
         if (bowlPlane.Raycast(ray, out float enter))
         {
             Vector3 targetPos = ray.GetPoint(enter);
+            
             transform.position = Vector3.MoveTowards(transform.position, targetPos, followSpeed * Time.deltaTime);
         }
 

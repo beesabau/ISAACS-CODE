@@ -36,6 +36,7 @@ public class PlayerInputReader : MonoBehaviour
         if (movementInput.ToiletGame.enabled) // moves hand with mouse/controller movement
         {
             Vector2 mousePos = movementInput.ToiletGame.Aim.ReadValue<Vector2>();
+            print(mousePos);
             toiletController.UpdatePointer(mousePos);
             return;
         }

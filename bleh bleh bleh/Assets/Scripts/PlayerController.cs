@@ -9,9 +9,11 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Sprite placeholder_Front;
     [SerializeField] private Sprite placeholder_Back;
     private PickupItems pickupItem; // references PickupItems script (for items you can pick up)
-    private ToiletGameManager nearbyToilet; // references ToiletGameManager script (for toilet you play in)
+    [SerializeField]  private ToiletGameManager nearbyToilet; // references ToiletGameManager script (for toilet you play in)
 
     private Vector3 startPosition; // start position
+
+    private bool checktoilet;
 
     //public SpriteRenderer spriteRenderer;
 
@@ -21,6 +23,7 @@ public class PlayerController : MonoBehaviour
     {
         controller = GetComponent<CharacterController>(); //finds CharacterController component
         startPosition = transform.position; //sets the starting position to be the position the player model/object is currently at
+        Debug.Log(nearbyToilet);
 
     }
 
@@ -42,22 +45,26 @@ public class PlayerController : MonoBehaviour
 
     public void PickUpItem()
     {
+        print(checktoilet);
         if (pickupItem != null)
         {
             PointsItemsManager.AddItem(pickupItem.PickupItem);
             pickupItem.PickingUp();
             pickupItem = null; // turn that thing offfff
+            
         }
 
-        /* else if (nearbyToilet != null) // if interacting with toilet, call method from ToiletGameManager
+        else if (checktoilet != false) // if interacting with toilet, call method from ToiletGameManager
         {
             nearbyToilet.StartMiniGame(); // calls in ToiletGameManager
-            // Debug.Log("toilet");
-        } */
+            
+        }
+        
     } 
 
-    private void OnTriggerEnter(Collider other)
+    public void OnTriggerEnter(Collider other)
     {
+        checktoilet = true;
         if (other.TryGetComponent(out PickupItems Inventory)) // checks if item has PickupItems script; puts it into collectibleItem temporarily
         {
             pickupItem = Inventory;
@@ -66,10 +73,12 @@ public class PlayerController : MonoBehaviour
 
         else if (other.TryGetComponent(out ToiletGameManager nearToilet))
         {
-            nearbyToilet = nearToilet;
-            Debug.Log("toilet");
-            nearbyToilet.StartMiniGame();
+            //nearbyToilet = nearToilet;
+            checktoilet = true;
+            //Debug.Log(nearbyToilet);
+            
         }
+        
     }
 
     private void OnTriggerExit(Collider other)
