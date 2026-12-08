@@ -7,6 +7,8 @@ TagManager:
   - Grabbable
   - ImportantItem
   - UnimportantItem
+  - FlushButton
+  - Backpack
   layers:
   - Default
   - TransparentFX

@@ -35,7 +35,7 @@ public class ToiletController : MonoBehaviour
     {
         if (overBackpack)
         {
-            gameManager.MiniGameWin(); // in ToiletGameManager
+            gameManager.MiniGameWin(); // calls method in ToiletGameManager
         }
     }
 
@@ -63,7 +63,7 @@ public class ToiletController : MonoBehaviour
         {
             overBackpack = true;
         }
-        else if (other.CompareTag("FlushButton")) // checks if object has flush tag
+        else if (other.CompareTag("FlushButton")) // checks if object has flush tag 
         {
             gameManager.FlushTriggered(); // calls method in ToiletGameManager script
         }

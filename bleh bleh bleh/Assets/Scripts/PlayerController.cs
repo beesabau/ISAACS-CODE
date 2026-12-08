@@ -51,7 +51,8 @@ public class PlayerController : MonoBehaviour
 
         else if (nearbyToilet != null) // if interacting with toilet, call method from ToiletGameManager
         {
-            nearbyToilet.StartMiniGame();
+            nearbyToilet.StartMiniGame(); // calls in ToiletGameManager
+            // Debug.Log("toilet");
         }
     } 
 
@@ -66,6 +67,7 @@ public class PlayerController : MonoBehaviour
         else if (other.TryGetComponent(out ToiletGameManager toilet))
         {
             nearbyToilet = toilet;
+            Debug.Log("toilet");
         }
     }
 
