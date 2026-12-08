@@ -8,7 +8,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] SpriteRenderer spriteRenderer;
     [SerializeField] private Sprite placeholder_Front;
     [SerializeField] private Sprite placeholder_Back;
-    private PickupItems pickupItem;
+    private PickupItems pickupItem; // references PickupItems script (for items you can pick up)
+    private ToiletGameManager nearbyToilet; // references ToiletGameManager script (for toilet you play in)
 
     private Vector3 startPosition; // start position
 
@@ -47,6 +48,11 @@ public class PlayerController : MonoBehaviour
             pickupItem.PickingUp();
             pickupItem = null; // turn that thing offfff
         }
+
+        else if (nearbyToilet != null) // if interacting with toilet, call method from ToiletGameManager
+        {
+            nearbyToilet.StartMiniGame();
+        }
     } 
 
     private void OnTriggerEnter(Collider other)
@@ -56,6 +62,11 @@ public class PlayerController : MonoBehaviour
             pickupItem = Inventory;
             Debug.Log(pickupItem);
         }
+
+        else if (other.TryGetComponent(out ToiletGameManager toilet))
+        {
+            nearbyToilet = toilet;
+        }
     }
 
     private void OnTriggerExit(Collider other)
@@ -63,6 +74,11 @@ public class PlayerController : MonoBehaviour
         if (other.TryGetComponent(out PickupItems Inventory)) // checks if item has PickupItems script and nulls it once player exits collider
         {
             pickupItem = null;
+        }
+
+        else if (other.TryGetComponent(out ToiletGameManager toilet))
+        {
+            nearbyToilet = null; // prevents accidentally re-triggering the toilet game after leaving the collider area
         }
     }
 }
