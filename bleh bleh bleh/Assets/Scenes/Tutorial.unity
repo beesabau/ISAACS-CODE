@@ -1617,6 +1617,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInputReader
   playerController: {fileID: 1549169795}
   pauseMenu: {fileID: 0}
+  toiletController: {fileID: 0}
 --- !u!143 &1549169794
 CharacterController:
   m_ObjectHideFlags: 0
@@ -1947,7 +1948,8 @@ MonoBehaviour:
     sentences:
     - Wow! You look rough!
     - Use WASD or Joystick to move!
-    - Use E on keyboard or X on console to interact!
+    - Use E on keyboard or A on console to interact!
+    - Use Q on keyboard or X on console to talk to others!
     - Good luck!
 --- !u!114 &1794459264
 MonoBehaviour:
