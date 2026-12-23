@@ -20,6 +20,10 @@ public class MainMenu : MonoBehaviour
     {
         sceneController.LoadScene("MenuCredits");
     }
+    public void LoadMenu() // to load the game scene
+    {
+        sceneController.LoadScene("MainMenu");
+    }
 
     public void QuitGame() // to load the game scene
     {
