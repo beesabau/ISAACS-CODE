@@ -3,31 +3,22 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    [SerializeField]
+    private SceneController sceneController; 
 
     public void LoadGame() // to load the game scene
     {
-        SceneManager.LoadScene("Bar");
+        sceneController.LoadScene("Bar");
     }
 
     public void LoadSettings() // to load the game scene
     {
-        SceneManager.LoadScene("MenuSettings");
+        sceneController.LoadScene("MenuSettings");
     }
 
     public void LoadCredits() // to load the game scene
     {
-        SceneManager.LoadScene("MenuCredits");
+        sceneController.LoadScene("MenuCredits");
     }
 
     public void QuitGame() // to load the game scene
@@ -38,6 +29,6 @@ public class MainMenu : MonoBehaviour
 
     public void LoadTutorial() // to load the tutorial scene
     {
-        SceneManager.LoadScene("Tutorial");
+        sceneController.LoadScene("Tutorial");
     }
 }

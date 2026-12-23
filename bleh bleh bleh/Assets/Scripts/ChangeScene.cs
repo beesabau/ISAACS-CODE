@@ -7,6 +7,8 @@ public class ChangeScene : MonoBehaviour
 
     [SerializeField]
     private string nextSceneName;
+    [SerializeField]
+    private SceneController sceneController;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -19,6 +21,6 @@ public class ChangeScene : MonoBehaviour
     {
         //print("please");
         if (collision.gameObject.CompareTag("Player"))
-            SceneManager.LoadScene(nextSceneName);
+            sceneController.LoadScene(nextSceneName);
     }
 }
