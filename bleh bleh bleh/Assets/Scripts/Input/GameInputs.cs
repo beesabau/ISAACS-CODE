@@ -300,6 +300,110 @@ public partial class @GameInputs: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": false
                 }
             ]
+        },
+        {
+            ""name"": ""ToiletGame"",
+            ""id"": ""4d5b2ec4-59c0-4822-876f-d894e34e6b40"",
+            ""actions"": [
+                {
+                    ""name"": ""Aim"",
+                    ""type"": ""Value"",
+                    ""id"": ""adf069d6-18ad-450d-bd64-6de99bcc7779"",
+                    ""expectedControlType"": ""Vector2"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""Fish"",
+                    ""type"": ""Button"",
+                    ""id"": ""443cc980-7d36-417c-8c25-7a0994e5e1a8"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""Menus"",
+                    ""type"": ""Button"",
+                    ""id"": ""26b135cc-2001-4a5d-9bd8-eb70878548fb"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""52660f61-d81e-4206-bde0-5cb31ecea156"",
+                    ""path"": ""<Mouse>/position"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Aim"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""0c9eb1bd-3b2f-41aa-9720-b235e5c8e203"",
+                    ""path"": ""<Gamepad>/rightStick"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Aim"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""12260cd6-565d-4ca9-b45a-4e09b68398ba"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Menus"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""8da80b91-fc03-4036-aa60-d712f4a8cf75"",
+                    ""path"": ""<Gamepad>/start"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Menus"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""01eef972-593c-4d8a-b15d-849290328409"",
+                    ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Fish"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""82ebc84a-c247-4149-ac73-241cfb8eb3f6"",
+                    ""path"": ""<Gamepad>/buttonSouth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Fish"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
         }
     ],
     ""controlSchemes"": []
@@ -310,11 +414,17 @@ public partial class @GameInputs: IInputActionCollection2, IDisposable
         m_Player_Interaction = m_Player.FindAction("Interaction", throwIfNotFound: true);
         m_Player_Talk = m_Player.FindAction("Talk", throwIfNotFound: true);
         m_Player_Menus = m_Player.FindAction("Menus", throwIfNotFound: true);
+        // ToiletGame
+        m_ToiletGame = asset.FindActionMap("ToiletGame", throwIfNotFound: true);
+        m_ToiletGame_Aim = m_ToiletGame.FindAction("Aim", throwIfNotFound: true);
+        m_ToiletGame_Fish = m_ToiletGame.FindAction("Fish", throwIfNotFound: true);
+        m_ToiletGame_Menus = m_ToiletGame.FindAction("Menus", throwIfNotFound: true);
     }
 
     ~@GameInputs()
     {
         UnityEngine.Debug.Assert(!m_Player.enabled, "This will cause a leak and performance issues, GameInputs.Player.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_ToiletGame.enabled, "This will cause a leak and performance issues, GameInputs.ToiletGame.Disable() has not been called.");
     }
 
     /// <summary>
@@ -515,6 +625,124 @@ public partial class @GameInputs: IInputActionCollection2, IDisposable
     /// Provides a new <see cref="PlayerActions" /> instance referencing this action map.
     /// </summary>
     public PlayerActions @Player => new PlayerActions(this);
+
+    // ToiletGame
+    private readonly InputActionMap m_ToiletGame;
+    private List<IToiletGameActions> m_ToiletGameActionsCallbackInterfaces = new List<IToiletGameActions>();
+    private readonly InputAction m_ToiletGame_Aim;
+    private readonly InputAction m_ToiletGame_Fish;
+    private readonly InputAction m_ToiletGame_Menus;
+    /// <summary>
+    /// Provides access to input actions defined in input action map "ToiletGame".
+    /// </summary>
+    public struct ToiletGameActions
+    {
+        private @GameInputs m_Wrapper;
+
+        /// <summary>
+        /// Construct a new instance of the input action map wrapper class.
+        /// </summary>
+        public ToiletGameActions(@GameInputs wrapper) { m_Wrapper = wrapper; }
+        /// <summary>
+        /// Provides access to the underlying input action "ToiletGame/Aim".
+        /// </summary>
+        public InputAction @Aim => m_Wrapper.m_ToiletGame_Aim;
+        /// <summary>
+        /// Provides access to the underlying input action "ToiletGame/Fish".
+        /// </summary>
+        public InputAction @Fish => m_Wrapper.m_ToiletGame_Fish;
+        /// <summary>
+        /// Provides access to the underlying input action "ToiletGame/Menus".
+        /// </summary>
+        public InputAction @Menus => m_Wrapper.m_ToiletGame_Menus;
+        /// <summary>
+        /// Provides access to the underlying input action map instance.
+        /// </summary>
+        public InputActionMap Get() { return m_Wrapper.m_ToiletGame; }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
+        public void Enable() { Get().Enable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
+        public void Disable() { Get().Disable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
+        public bool enabled => Get().enabled;
+        /// <summary>
+        /// Implicitly converts an <see ref="ToiletGameActions" /> to an <see ref="InputActionMap" /> instance.
+        /// </summary>
+        public static implicit operator InputActionMap(ToiletGameActions set) { return set.Get(); }
+        /// <summary>
+        /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <param name="instance">Callback instance.</param>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
+        /// </remarks>
+        /// <seealso cref="ToiletGameActions" />
+        public void AddCallbacks(IToiletGameActions instance)
+        {
+            if (instance == null || m_Wrapper.m_ToiletGameActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_ToiletGameActionsCallbackInterfaces.Add(instance);
+            @Aim.started += instance.OnAim;
+            @Aim.performed += instance.OnAim;
+            @Aim.canceled += instance.OnAim;
+            @Fish.started += instance.OnFish;
+            @Fish.performed += instance.OnFish;
+            @Fish.canceled += instance.OnFish;
+            @Menus.started += instance.OnMenus;
+            @Menus.performed += instance.OnMenus;
+            @Menus.canceled += instance.OnMenus;
+        }
+
+        /// <summary>
+        /// Removes <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <remarks>
+        /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
+        /// </remarks>
+        /// <seealso cref="ToiletGameActions" />
+        private void UnregisterCallbacks(IToiletGameActions instance)
+        {
+            @Aim.started -= instance.OnAim;
+            @Aim.performed -= instance.OnAim;
+            @Aim.canceled -= instance.OnAim;
+            @Fish.started -= instance.OnFish;
+            @Fish.performed -= instance.OnFish;
+            @Fish.canceled -= instance.OnFish;
+            @Menus.started -= instance.OnMenus;
+            @Menus.performed -= instance.OnMenus;
+            @Menus.canceled -= instance.OnMenus;
+        }
+
+        /// <summary>
+        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="ToiletGameActions.UnregisterCallbacks(IToiletGameActions)" />.
+        /// </summary>
+        /// <seealso cref="ToiletGameActions.UnregisterCallbacks(IToiletGameActions)" />
+        public void RemoveCallbacks(IToiletGameActions instance)
+        {
+            if (m_Wrapper.m_ToiletGameActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        /// <summary>
+        /// Replaces all existing callback instances and previously registered input action callbacks associated with them with callbacks provided via <param cref="instance" />.
+        /// </summary>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
+        /// </remarks>
+        /// <seealso cref="ToiletGameActions.AddCallbacks(IToiletGameActions)" />
+        /// <seealso cref="ToiletGameActions.RemoveCallbacks(IToiletGameActions)" />
+        /// <seealso cref="ToiletGameActions.UnregisterCallbacks(IToiletGameActions)" />
+        public void SetCallbacks(IToiletGameActions instance)
+        {
+            foreach (var item in m_Wrapper.m_ToiletGameActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_ToiletGameActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    /// <summary>
+    /// Provides a new <see cref="ToiletGameActions" /> instance referencing this action map.
+    /// </summary>
+    public ToiletGameActions @ToiletGame => new ToiletGameActions(this);
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Player" which allows adding and removing callbacks.
     /// </summary>
@@ -543,6 +771,35 @@ public partial class @GameInputs: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnTalk(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Menus" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnMenus(InputAction.CallbackContext context);
+    }
+    /// <summary>
+    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "ToiletGame" which allows adding and removing callbacks.
+    /// </summary>
+    /// <seealso cref="ToiletGameActions.AddCallbacks(IToiletGameActions)" />
+    /// <seealso cref="ToiletGameActions.RemoveCallbacks(IToiletGameActions)" />
+    public interface IToiletGameActions
+    {
+        /// <summary>
+        /// Method invoked when associated input action "Aim" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnAim(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Fish" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnFish(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "Menus" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>

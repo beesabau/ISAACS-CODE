@@ -9,6 +9,8 @@ public class PlayerInputReader : MonoBehaviour
     [SerializeField] private PlayerController playerController;
     [SerializeField] private PauseMenu pauseMenu;
 
+    [SerializeField] private ToiletController toiletController;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -18,6 +20,8 @@ public class PlayerInputReader : MonoBehaviour
         movementInput.Player.Interaction.performed += OnInteraction; // Actions documentation
         movementInput.Player.Talk.performed += OnTalk; // Actions documentation
         movementInput.Player.Menus.performed += OnMenu;
+
+        movementInput.ToiletGame.Fish.performed += OnToiletFish;
     }
 
     // Update is called once per frame
@@ -28,6 +32,14 @@ public class PlayerInputReader : MonoBehaviour
         Vector2 input = movementInput.Player.Movement.ReadValue<Vector2>();
         Vector3 direction = new Vector3(input.y, 0, input.x);
         playerController.Movement(direction);
+
+        if (movementInput.ToiletGame.enabled) // moves hand with mouse/controller movement
+        {
+            Vector2 mousePos = movementInput.ToiletGame.Aim.ReadValue<Vector2>();
+            print(mousePos);
+            toiletController.UpdatePointer(mousePos);
+            return;
+        }
     }
 
     private void OnDestroy()
@@ -37,6 +49,8 @@ public class PlayerInputReader : MonoBehaviour
             movementInput.Player.Interaction.performed -= OnInteraction;
             movementInput.Player.Talk.performed -= OnTalk;
             movementInput.Player.Menus.performed -= OnMenu;
+            movementInput.ToiletGame.Fish.performed -= OnToiletFish;
+            // movementInput.ToiletGame.Aim.performed -= OnToiletAim;
         }
     }
 
@@ -48,7 +62,7 @@ public class PlayerInputReader : MonoBehaviour
     void OnInteraction(InputAction.CallbackContext context)
     {
         if (pauseMenu != null && pauseMenu.GameIsPaused) return; // pauses game when game is paused; i don't think this is necessary but literally who cares anymore
-        playerController.PickUpItem();
+        playerController.PickUpItem(); // in PlayerController
         Debug.Log("interaction (e) pressed");
     }
 
@@ -56,4 +70,25 @@ public class PlayerInputReader : MonoBehaviour
     {
         if (pauseMenu != null && pauseMenu.GameIsPaused) return; // pauses game when game is paused; i think this one is necessary but, once again, who cares
     }
+
+    void OnToiletFish(InputAction.CallbackContext context)
+    {
+        if (pauseMenu != null && pauseMenu.GameIsPaused) return;
+        toiletController.TryGrab(); // calls metohd in ToiletController
+    }
+
+    public void ToiletMode(bool isMinigame)
+    {
+        if (isMinigame)
+        {
+            movementInput.Player.Disable();
+            movementInput.ToiletGame.Enable();
+        }
+        else
+        {
+            movementInput.ToiletGame.Disable();
+            movementInput.Player.Enable();
+        }
+    }
+
 }
